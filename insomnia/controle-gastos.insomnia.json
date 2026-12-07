@@ -1,0 +1,375 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-02T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10",
+  "resources": [
+    {
+      "_id": "wrk_gastos",
+      "_type": "workspace",
+      "name": "API Controle de Gastos",
+      "scope": "collection",
+      "parentId": null
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_gastos",
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "http://localhost:3000"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_gastos",
+      "name": "Auth",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_reg_ok",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register (201)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/register",
+      "metaSortKey": 1,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Maria\",\n  \"email\": \"maria@email.com\",\n  \"password\": \"123456\"\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_reg_409",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register e-mail repetido (409)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/register",
+      "metaSortKey": 2,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Maria\",\n  \"email\": \"teste@email.com\",\n  \"password\": \"123456\"\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_reg_400",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register senha curta (400)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/register",
+      "metaSortKey": 3,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Maria\",\n  \"email\": \"x@email.com\",\n  \"password\": \"123\"\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_login_ok",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login (200)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/login",
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"teste@email.com\",\n  \"password\": \"123456\"\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_login_401",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login invalido (401)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/login",
+      "metaSortKey": 5,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"teste@email.com\",\n  \"password\": \"errada\"\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "fld_cat",
+      "_type": "request_group",
+      "parentId": "wrk_gastos",
+      "name": "Categories",
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_cat_ok",
+      "_type": "request",
+      "parentId": "fld_cat",
+      "name": "Listar categorias (200)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/categories",
+      "metaSortKey": 6,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_cat_401",
+      "_type": "request",
+      "parentId": "fld_cat",
+      "name": "Listar sem token (401)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/categories",
+      "metaSortKey": 7,
+      "headers": [],
+      "authentication": {},
+      "settingSendCookies": true
+    },
+    {
+      "_id": "fld_exp",
+      "_type": "request_group",
+      "parentId": "wrk_gastos",
+      "name": "Expenses",
+      "metaSortKey": 11
+    },
+    {
+      "_id": "req_exp_list",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Listar despesas (200)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/expenses",
+      "metaSortKey": 8,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_filter",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Filtrar por categoria (200)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/expenses?categoryId=1",
+      "metaSortKey": 9,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_create",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Criar despesa (201)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/expenses",
+      "metaSortKey": 10,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"description\": \"Almoço\",\n  \"amount\": 35.9,\n  \"date\": \"2026-11-30\",\n  \"categoryId\": 1\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_400",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Criar despesa invalida (400)",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/expenses",
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"description\": \"\",\n  \"amount\": -5,\n  \"date\": \"31/11/2026\",\n  \"categoryId\": 999\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_get",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Detalhar despesa (200)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/expenses/{% response 'body', 'req_exp_create', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "metaSortKey": 12,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_get404",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Detalhar inexistente (404)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/expenses/999999",
+      "metaSortKey": 13,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_put",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Atualizar despesa (200)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/expenses/{% response 'body', 'req_exp_create', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "metaSortKey": 14,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"description\": \"Almoço atualizado\",\n  \"amount\": 40,\n  \"date\": \"2026-11-30\",\n  \"categoryId\": 1\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_put404",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Atualizar inexistente (404)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/expenses/999999",
+      "metaSortKey": 15,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"description\": \"Almoço\",\n  \"amount\": 35.9,\n  \"date\": \"2026-11-30\",\n  \"categoryId\": 1\n}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_del",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Remover despesa (204)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/expenses/{% response 'body', 'req_exp_create', 'b64::JC5pZA==::46b', 'never', 60 %}",
+      "metaSortKey": 16,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_del404",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Remover inexistente (404)",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/expenses/999999",
+      "metaSortKey": 17,
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_ok', 'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+      },
+      "settingSendCookies": true
+    },
+    {
+      "_id": "req_exp_401",
+      "_type": "request",
+      "parentId": "fld_exp",
+      "name": "Despesas sem token (401)",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/expenses",
+      "metaSortKey": 18,
+      "headers": [],
+      "authentication": {},
+      "settingSendCookies": true
+    }
+  ]
+}
